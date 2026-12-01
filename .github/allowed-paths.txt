@@ -10,3 +10,4 @@ SECURITY.md
 sso-vishing/README.md
 sso-vishing/CHANGELOG.md
 sso-vishing/doppel-sso-vishing.csv
+sso-vishing/doppel-sso-vishing-explainer.pdf
