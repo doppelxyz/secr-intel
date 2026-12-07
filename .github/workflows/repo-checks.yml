@@ -48,8 +48,9 @@ jobs:
               d = dict(zip(header, r))
               if d["type"] not in ("domain", "domain pattern"):
                   fails.append(f"line {n}: type {d['type']!r} is not domain or domain pattern")
-              if d["confidence_tier"] not in ("T1", "T2"):
-                  fails.append(f"line {n}: confidence_tier {d['confidence_tier']!r} is not T1 or T2")
+              if d["confidence_tier"] not in ("T1", "T2") and not (
+                      d["confidence_tier"] == "T3" and d["type"] == "domain"):
+                  fails.append(f"line {n}: confidence_tier {d['confidence_tier']!r} is not T1/T2 (or T3 on a domain row)")
               if "." in d["indicator"].replace("[.]", ""):
                   fails.append(f"line {n}: indicator is not fully defanged: {d['indicator']}")
               if d["indicator"].replace("[.]", ".") != d["value"]:

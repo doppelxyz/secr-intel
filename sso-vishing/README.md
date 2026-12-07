@@ -22,7 +22,7 @@ These domains are registered fresh, used within days, and often suspended soon a
 ## What's in the feed
 
 - Registrable domains, subdomains, and their naming patterns observed in these campaigns. Where a domain carries an organization's name, the feed lists its shape instead (for example `<company>.linkpasskey.com`), never the name.
-- A confidence tier for every entry (T1 confirmed, T2 corroborated).
+- A confidence tier for every entry (T1 confirmed, T2 corroborated, T3 watch).
 - First-seen date, newest entries first.
 - A wildcard tag for roots that accept any subdomain, and a priority-block tag for roots worth blocking first.
 - Source credits in the `source_names` column: who reported each entry (for example Sekoia, Palo Alto Networks Unit 42, or Doppel), without identifying any affected organization.
@@ -46,7 +46,7 @@ Monitoring and detection run multiple times a day. New findings are published as
 | `indicator` | The domain or pattern, defanged (`[.]` for dots) so it is safe to paste. |
 | `value` | The same entry, not defanged, for tools and blocklists (domain rows only). |
 | `type` | `domain` (a registrable domain or subdomain) or `domain pattern` (a domain shape, see below). |
-| `confidence_tier` | `T1` confirmed or `T2` corroborated (see Confidence tiers below). |
+| `confidence_tier` | `T1` confirmed, `T2` corroborated or `T3` watch (see Confidence tiers below). |
 | `status_registration` | Registration status of the root domain at our last check (for example `registered, active` or `suspended by registrar (on hold)`). |
 | `registered_on` | Registry creation date of the root domain. |
 | `registrar` | Sponsoring registrar of the root domain. |
@@ -69,6 +69,7 @@ Source credit and attribution are kept separate on purpose. `source_names` says 
 
 - **T1 (confirmed):** confirmed by a Doppel analyst, published by a security vendor or ISAC, reported by an affected organization, or seen in two or more independent source types.
 - **T2 (corroborated):** one source type plus a high-confidence naming match, a registrar suspension, or (for researcher posts) a registration date inside the campaign window.
+- **T3 (watch):** a root domain that matches campaign naming and is parked, listed for sale, or otherwise unused, with no confirmed malicious use. Kept because it can be acquired and used at any time. Lowest confidence; monitor rather than block.
 
 ### Domain patterns
 
