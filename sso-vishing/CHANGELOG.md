@@ -3,6 +3,12 @@
 What changed in each release of the SSO Vishing feed, newest first. Dates are UTC build dates. Older versions of
 every file stay in the repository history.
 
+## 15Dec2026: 366 domains and 479 domain patterns
+
+- Added 33 domains and 19 domain patterns.
+- Updated the confirmed-domain counts and dates for 5 domain patterns.
+- Raised 1 domain pattern to T1.
+
 ## 07Dec2026 (second update): 333 domains and 460 domain patterns
 
 - Added 3 domains and 3 domain patterns.
